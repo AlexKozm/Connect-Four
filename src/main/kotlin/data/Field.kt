@@ -7,6 +7,5 @@ interface Field {
     sealed interface SetResult {
         data object Success : SetResult
         data object Impossible : SetResult
-        data class Won(val player: Player) : SetResult
     }
 }

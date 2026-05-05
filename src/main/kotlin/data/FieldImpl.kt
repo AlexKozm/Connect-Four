@@ -25,17 +25,12 @@ class FieldImpl(
         if (columnNum > length || CellState.Empty !in column(columnNum)) return Field.SetResult.Impossible
         val y = lowestEmptyCellIndex(columnNum)
         data[y][columnNum] = CellState.Filled(value)
-        return testWinCondition()?.let { player -> Field.SetResult.Won(player) } ?: Field.SetResult.Success
-    }
-
-    private fun testWinCondition(): Player? {
-        return null
-        TODO("Not implemented")
+        return Field.SetResult.Success
     }
 
     private fun lowestEmptyCellIndex(columnNum: Int) = column(columnNum).indexOfLast { it == CellState.Empty}
 
-    private fun column(num: Int) = data.map { it[num] }
+    fun column(num: Int) = data.map { it[num] }
 }
 
 

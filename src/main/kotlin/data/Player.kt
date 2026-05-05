@@ -1,10 +1,11 @@
 package data
 
-enum class Player {
+enum class Player : Iterator<Player> {
     Yellow, Red;
 
-    fun next() = when (this) {
+    override fun next() = when (this) {
         Yellow -> Red
         Red -> Yellow
     }
+    override fun hasNext() = true
 }
