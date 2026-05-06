@@ -8,6 +8,9 @@ import kotlinx.coroutines.sync.withLock
 class GameFlow(
     private val game: Game
 ) {
+    val length get() = game.length
+    val height get() = game.height
+
     private val mutex = Mutex()
 
     private val gameState = MutableStateFlow(game.gameState)

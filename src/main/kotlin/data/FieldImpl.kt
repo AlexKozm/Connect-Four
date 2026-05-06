@@ -1,10 +1,8 @@
 package data
 
-import kotlinx.coroutines.flow.MutableStateFlow
-
 class FieldImpl(
-    val length: Int,
-    val heigh: Int
+    override val length: Int,
+    override val height: Int
 ) : Field {
     /**
      * ```
@@ -19,7 +17,7 @@ class FieldImpl(
     override val state: List<List<CellState>> get() = data.map { it.toList() }
 
     private val data: MutableList<MutableList<CellState>> =
-        MutableList(heigh) { MutableList(length) { CellState.Empty } }
+        MutableList(height) { MutableList(length) { CellState.Empty } }
 
     override operator fun set(columnNum: Int, value: Player): Field.SetResult {
         if (columnNum > length || CellState.Empty !in column(columnNum)) return Field.SetResult.Impossible

@@ -5,6 +5,9 @@ sealed interface GameState {
         override fun next() = copy(player = player.next())
         override fun hasNext() = true
     }
-    data class WonOf(val player: Player) : GameState
-    data object Draw : GameState
+
+    sealed interface Ended : GameState {
+        data class WinOf(val player: Player) : Ended
+        data object Draw : Ended
+    }
 }
