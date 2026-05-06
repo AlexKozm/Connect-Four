@@ -21,32 +21,26 @@ fun Cell(
     onClick: () -> Unit,
 ) {
 
-    var isAnimating by remember { mutableStateOf(false) }
+    var isAnimated by remember { mutableStateOf(false) }
 
 
     LaunchedEffect(state) {
         if (state is CellState.Filled) {
-            isAnimating = true
-            delay(650) // чуть больше длительности анимации
-            isAnimating = false
-        } else {
-            isAnimating = false
+            delay(650)
+            isAnimated = true
         }
     }
 
-    // Базовый Div: всегда белый, позиционирование relative, z-index 1
     Div(attrs = {
         classes(CellStyleSheet.cell)
         onClick { onClick() }
     }) {
-        // 🟡 Слой 1: Падающая фишка (пока анимация активна)
-        if (isAnimating && state is CellState.Filled) {
+        if (!isAnimated && state is CellState.Filled) {
             Div(attrs = {
                 classes(CellStyleSheet.cellDropping)
                 classes(if (state.player == Player.Red) CellStyleSheet.redCell else CellStyleSheet.yellowCell)
             })
         }
-        // 🟠 Слой 2: Статичная фишка (после падения)
         else if (state is CellState.Filled) {
             Div(attrs = {
                 classes(if (state.player == Player.Red) CellStyleSheet.redCell else CellStyleSheet.yellowCell)
@@ -59,7 +53,6 @@ fun Cell(
                 }
             })
         }
-        // ⚪ Слой 3: Белый фон (остается видимым всегда, задан в .cell)
     }
 }
 
