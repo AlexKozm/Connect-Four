@@ -1,4 +1,4 @@
-package data
+package data.game.logic
 
 sealed interface GameState {
     data class StepOf(val player: Player) : GameState, Iterator<StepOf> {

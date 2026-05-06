@@ -1,4 +1,4 @@
-package data
+package data.game.logic
 
 interface Field {
     val state: List<List<CellState>>

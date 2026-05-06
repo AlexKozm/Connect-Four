@@ -1,4 +1,4 @@
-package data
+package data.game.logic
 
 sealed interface CellState {
     data object Empty : CellState

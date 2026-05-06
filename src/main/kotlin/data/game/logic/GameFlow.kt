@@ -1,4 +1,4 @@
-package data
+package data.game.logic
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -10,6 +10,7 @@ class GameFlow(
 ) {
     val length get() = game.length
     val height get() = game.height
+    val winLength get() = game.winLength
 
     private val mutex = Mutex()
 

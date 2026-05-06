@@ -1,8 +1,10 @@
-package data
+package data.game.logic
 
 class FieldImpl(
     override val length: Int,
-    override val height: Int
+    override val height: Int,
+    private val data: MutableList<MutableList<CellState>> =
+        MutableList(height) { MutableList(length) { CellState.Empty } }
 ) : Field {
     /**
      * ```
@@ -16,8 +18,6 @@ class FieldImpl(
      */
     override val state: List<List<CellState>> get() = data.map { it.toList() }
 
-    private val data: MutableList<MutableList<CellState>> =
-        MutableList(height) { MutableList(length) { CellState.Empty } }
 
     override operator fun set(columnNum: Int, value: Player): Field.SetResult {
         if (columnNum > length || CellState.Empty !in column(columnNum)) return Field.SetResult.Impossible

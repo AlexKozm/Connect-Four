@@ -1,10 +1,10 @@
-package data
+package data.game.logic
 
 import kotlin.collections.map
 
 class GameImpl(
-    private val field: FieldImpl,
-    private val winLength: Int,
+    private val field: Field,
+    override val winLength: Int,
     firstPlayer: Player
 ) : Game {
     override val length get() = field.length

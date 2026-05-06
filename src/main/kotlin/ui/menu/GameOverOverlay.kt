@@ -1,7 +1,7 @@
 package ui.menu
 
 import androidx.compose.runtime.Composable
-import data.GameState
+import data.game.logic.GameState
 import org.jetbrains.compose.web.dom.Button
 import org.jetbrains.compose.web.dom.Div
 import org.jetbrains.compose.web.dom.H1

@@ -1,4 +1,4 @@
-package data
+package data.game.logic
 
 enum class Player : Iterator<Player> {
     Yellow, Red;
