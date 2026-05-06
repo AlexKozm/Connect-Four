@@ -11,7 +11,15 @@ import org.jetbrains.compose.web.dom.Div
 import org.jetbrains.compose.web.dom.H1
 import org.jetbrains.compose.web.dom.P
 import org.jetbrains.compose.web.dom.Text
-import ui.GameSettings
+
+data class GameSettings(
+    val length: Int = 7,
+    val height: Int = 6,
+    val winLength: Int = 4
+) {
+    val isValid: Boolean
+        get() = length >= winLength && height >= winLength && winLength >= 2
+}
 
 @Composable
 fun Menu(
@@ -23,7 +31,7 @@ fun Menu(
     Div(attrs = { classes(MenuStyleSheet.menu) }) {
         H1 { Text("Connect Four Setups") }
 
-        TextField("Field Width", settings.width) { settings = settings.copy(width = it) }
+        TextField("Field Width", settings.length) { settings = settings.copy(length = it) }
         TextField("Field Length", settings.height) { settings = settings.copy(height = it) }
         TextField("Length for the win", settings.winLength) { settings = settings.copy(winLength = it) }
 
@@ -39,6 +47,6 @@ fun Menu(
                 if (!settings.isValid) disabled()
                 onClick { if (settings.isValid) onStart(settings) }
             }
-        ) { Text("Начать игру") }
+        ) { Text("Start") }
     }
 }
