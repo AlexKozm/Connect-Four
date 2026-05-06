@@ -13,6 +13,7 @@ object FieldStyleSheet : AppStyleSheetEntry() {
         backgroundColor(Color.blue)
         padding(12.px)
         borderRadius(12.px)
+        property("z-index", "10")
     }
 
     fun AttrsScope<HTMLDivElement>.applySizesStyles(length: Int, height: Int) = this.style {
